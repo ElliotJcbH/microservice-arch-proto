@@ -1,0 +1,56 @@
+syntax = "proto3";
+
+package auth;
+
+import "google/protobuf/any.proto";
+import "google/protobuf/timestamp.proto";
+
+service SessionService {
+    rpc GrantSession(GrantSessionRequest) returns (GrantSessionResponse) {}
+    rpc VerifySession(VerifySessionRequest) returns (VerifySessionResponse) {}
+    rpc RevokeSession(RevokeSessionRequest) returns (RevokeSessionResponse) {} 
+    rpc RenewSession(RenewSessionRequest) returns (RenewSessionResponse) {}
+}
+
+message SessionProperties {
+    string access_token = 1;
+    string refresh_token = 2;
+    map<string, google.protobuf.Any> user = 3;
+    google.protobuf.Timestamp iat = 4;
+    google.protobuf.Timestamp exp = 5;
+}
+
+message GrantSessionRequest {
+    string email = 1; 
+    string password = 2;
+}
+
+message GrantSessionResponse {
+    SessionProperties session = 1;
+}
+
+message VerifySessionRequest {
+    string access_token = 1;
+}
+
+message VerifySessionResponse {
+    bool valid = 1;
+}
+
+message RevokeSessionRequest {
+    string access_token = 1;
+    string refresh_token = 3;
+}
+
+message RevokeSessionResponse {
+    bool revoked = 1;
+}
+
+message RenewSessionRequest {
+    string access_token = 1;
+    string refresh_token = 2;
+}
+
+message RenewSessionResponse {
+    SessionProperties session = 1;
+}
